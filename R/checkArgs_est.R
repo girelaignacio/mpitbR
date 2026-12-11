@@ -1,12 +1,7 @@
-.checkArgs_est <- function(set, klist = NULL, weights = "equal",
-                            measures = c("M0","H","A"),
-                            indmeasures = c("hd","hdk","actb","pctb"), indklist = NULL,
-                            over = NULL, ...,
-                            cotyear = NULL, tvar = NULL,
-                            cotmeasures = c("M0","H","A","hd","hdk"), ann = FALSE,
-                            cotklist = NULL, cotoptions = "total", noraw = FALSE,
-                            nooverall = FALSE, level = 0.95,
-                            multicore = getOption("mpitb.multicore"), verbose = TRUE){
+.checkArgs_est <- function(set, klist, weights,measures, indmeasures, indklist,
+                            over, cotyear, tvar, cotmeasures, ann,
+                            cotklist, cotoptions, noraw,
+                            nooverall, level, multicore, verbose){
 
 # Check arguments  --------------------------------------------------------
 
