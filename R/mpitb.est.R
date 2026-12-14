@@ -155,26 +155,17 @@ mpitb.est.mpitb_set <- function(set, klist = NULL, weights = "equal",
 
 # Catch call --------------------------------------------------------------
 
-  # Get the formal arguments with default values
-  formalArgs <- formals(mpitb.est)
-  # Get the arguments passed to the function
-  myArgs <- as.list(match.call(expand.dots = FALSE))[-1]
-  # Add any missing arguments from formals
-  for (v in names(formalArgs)) {
-    if (!(v %in% names(myArgs))) {
-      myArgs <- append(myArgs, formalArgs[v])
-    }
-  }
-  myArgs$... <- NULL
-
-
   this.call <- match.call(expand.dots = FALSE)
-  # Print this call so that the user can check if arguments are correctly assigned
-  #print(this.call)
 
 # 1) Check arguments ------------------------------------------------------
 
-  Args <- do.call(".checkArgs_est", myArgs)
+  Args <- .checkArgs_est(
+    set = set, klist = klist, weights = weights, measures = measures,
+    indmeasures = indmeasures, indklist = indklist, over = over,
+    cotyear = cotyear, tvar = tvar, cotmeasures = cotmeasures, ann = ann,
+    cotklist = cotklist, cotoptions = cotoptions, noraw = noraw,
+    nooverall = nooverall, level = level, multicore = multicore,
+    verbose = verbose)
   ## Get the checked arguments
   set = Args$set #
   klist = Args$klist #

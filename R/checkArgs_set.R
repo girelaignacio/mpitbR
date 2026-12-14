@@ -1,4 +1,4 @@
-.checkArgs_set <- function(data, indicators, ..., name = "unnamed", desc = "desc."){
+.checkArgs_set <- function(data, indicators, name, desc){
 
 # Check arguments ---------------------------------------------------------
 
