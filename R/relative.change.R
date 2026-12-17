@@ -36,7 +36,7 @@ relative.change <- function(X, ...){
       if (length(vector) > 2){
         for (i in (length(vector)-2):1) {
           dy <- as.character(X[vector[i+1],"year"] - X[vector[i],"year"])
-          result <- c(result, paste0("(`", vector[i+1], "` / `", vector[i], "`)^(1/",dy,") - 1 ) * 100"))
+          result <- c(result, paste0("((`", vector[i+1], "` / `", vector[i], "`)^(1/",dy,") - 1 ) * 100"))
         }
       }
     } else {
