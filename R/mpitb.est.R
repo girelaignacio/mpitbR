@@ -422,10 +422,11 @@ mpitb.est.mpitb_set <- function(set, klist = NULL, weights = "equal",
         # annualized is coerced to FALSE under this setting
         annualized <- c(FALSE)
     }
+    degf.full <- survey::degf(data)        # degrees of freedom from the complete survey design (before subsetting)
     # subset data according to the cotoptions ("total" or "insequence")
     if(cotoptions == "total"){
-      #data <- subset(data, t == which.min(years.list) | t == which.max(years.list))
-      data$variables <- data$variables[data$variables[, tvar]==which.min(years.list)|data$variables[, tvar]==which.max(years.list), ]
+      tvals <- sort(unique(data$variables[[tvar]]))
+      data  <- data[data$variables[[tvar]] %in% c(min(tvals), max(tvals)), ]
     } # if "insequence", keep it and calculate year-to-year changes
 
     # separate indicators-related measure of the typical AF measures. This is necessary for efficient arguments vectorization below
@@ -463,7 +464,7 @@ mpitb.est.mpitb_set <- function(set, klist = NULL, weights = "equal",
 
     # MoreArgs (a list of other arguments to the mpitb cotmeasures FUN)
     OtherArgs <- list(years.list = years.list, object = measuresList,
-                      level = level, degfs = survey::degf(data))
+                      level = level, degfs = degf.full)
     cotmeasuresList <- (if (multicore) parallel::mcmapply else mapply)(mpitb.cotmeasure, change.measure = VecArgs$change.measure, annualized = VecArgs$annualized, MoreArgs = OtherArgs, SIMPLIFY = FALSE, USE.NAMES = FALSE)
 
     flattened <- purrr::flatten(cotmeasuresList)
