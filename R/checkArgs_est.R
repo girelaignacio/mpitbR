@@ -108,6 +108,10 @@
     ## check if `tvar` has numeric arguments
     tvars <- unique(set$data$variables[,tvar])
     stopifnot("years of `tvar` column are not numeric" = is.numeric(tvars))
+    ## check if `tvar` is coded 1, 2, ..., T
+    tv <- sort(tvars)
+    stopifnot("`tvar` must be coded 1, 2, ..., T (consecutive integers starting at 1)" =
+                isTRUE(all.equal(tv, seq_along(tv))))
     # create a logical variable `cot`  if `tvar` is not null
     cot <- TRUE
   } else {cot <- FALSE}
